@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>阿瓦隆</title>
+<style>
+:root{--bg:#f6f3ec;--fg:#23201a;--card:#fff;--mut:#7a7466;--acc:#3b6fd4;--good:#2f8f5b;--bad:#c2443c;--bd:#ddd6c6}
+@media (prefers-color-scheme:dark){:root{--bg:#15171c;--fg:#ece8dd;--card:#20232b;--mut:#9a968a;--acc:#7da2f0;--good:#52c48a;--bad:#ec6f66;--bd:#343844}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
+.mut{color:var(--mut);font-size:14px}
+input[type=text]{width:100%;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font-size:16px;margin:6px 0}
+button{font:inherit;padding:11px 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer;margin:4px 4px 4px 0}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+button.g{background:var(--good)}button.b{background:var(--bad)}
+button:disabled{opacity:.4}
+a{color:var(--acc)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--card)}
+.chip.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.chip.me{font-weight:700}
+.chip.lead{border-style:dashed}
+.track{display:flex;gap:10px;justify-content:center;margin:6px 0}
+.q{width:46px;height:46px;border-radius:50%;border:2px solid var(--bd);display:flex;align-items:center;justify-content:center;font-weight:700}
+.q.cur{border-color:var(--acc)}.q.s{background:var(--good);color:#fff;border-color:var(--good)}.q.f{background:var(--bad);color:#fff;border-color:var(--bad)}
+.role{font-size:22px;font-weight:700;margin:8px 0}.role.good{color:var(--good)}.role.bad{color:var(--bad)}
+.code{font-size:26px;letter-spacing:4px;font-weight:700}
+label{display:block;margin:6px 0}
+#msgs{max-height:180px;overflow:auto;font-size:14px;margin-bottom:8px}
+#msgs div{margin:2px 0}
+#chat .row input{margin:0}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main"></div>
+  <div id="chat" class="card" hidden>
+    <div class="row" style="margin-bottom:6px"><span class="mut">聊天</span><button class="ghost" onclick="clearChat()">清空聊天</button></div>
+    <div id="msgs"></div>
+    <div class="row"><input type="text" id="ci" maxlength="100" placeholder="输入消息，回车发送" onkeydown="if(event.key==='Enter')send()"><button onclick="send()">发送</button></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
