@@ -1,1 +1,1 @@
-window.CFG={url:'https://uixnbejnzbznpzikbsze.supabase.co',key:'YOUR-ANON-KEY'};
+window.CFG={url:'https://uixnbejnzbznpzikbsze.supabase.co',key:'https://uixnbejnzbznpzikbsze.supabase.co'};
